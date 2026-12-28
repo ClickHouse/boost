@@ -182,19 +182,7 @@ private:
 
         if (edges.front().side == 0)
         {
-            // Select for collinearity (it makes no sense to sort on mutual side).
-            // This preference is not a strict weak ordering. From 24 elements on, `std::sort` of libc++ partitions
-            // and can leave the range with it; below, the sort stays, because its choice is part of the results.
-            if (edges.size() < 24)
-            {
-                auto compare = [&](edge_type const& a, edge_type const& b) -> bool
-                {
-                    return select_collinear_target_edge(a, b);
-                };
-                std::sort(edges.begin(), edges.end(), compare);
-                return edges.front().toi;
-            }
-
+            // This pairwise preference is not a strict weak ordering.
             auto selected = edges.begin();
             for (auto it = selected + 1; it != edges.end(); ++it)
             {
