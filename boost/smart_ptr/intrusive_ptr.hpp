@@ -138,7 +138,7 @@ public:
         this_type( rhs, add_ref ).swap( *this );
     }
 
-    BOOST_SP_CXX20_CONSTEXPR T * get() const noexcept
+    BOOST_SP_CXX20_CONSTEXPR T * get() const noexcept [[clang::lifetimebound]]
     {
         return px;
     }
@@ -150,13 +150,13 @@ public:
         return ret;
     }
 
-    BOOST_SP_CXX20_CONSTEXPR T & operator*() const BOOST_SP_NOEXCEPT_WITH_ASSERT
+    BOOST_SP_CXX20_CONSTEXPR T & operator*() const BOOST_SP_NOEXCEPT_WITH_ASSERT [[clang::lifetimebound]]
     {
         BOOST_ASSERT( px != 0 );
         return *px;
     }
 
-    BOOST_SP_CXX20_CONSTEXPR T * operator->() const BOOST_SP_NOEXCEPT_WITH_ASSERT
+    BOOST_SP_CXX20_CONSTEXPR T * operator->() const BOOST_SP_NOEXCEPT_WITH_ASSERT [[clang::lifetimebound]]
     {
         BOOST_ASSERT( px != 0 );
         return px;
